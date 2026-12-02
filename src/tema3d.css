@@ -130,3 +130,27 @@ dialog h2{color:var(--navy);font-family:var(--f-display)}
   .actions .btn.primary{padding-inline:12px}
 }
 @media print{.bar,.top{box-shadow:none}}
+
+/* cabeçalho numa linha só */
+@media (min-width:641px){
+  .bar{flex-wrap:wrap;row-gap:8px;column-gap:10px;padding-block:9px}
+  .bar>.seg,.bar>.nav,.bar>.actions{flex:none}
+  .seg button{padding:7px 10px}
+  .nav{gap:4px}
+  .nav .btn{padding:5px 10px}
+  #today{padding-inline:12px}
+  .actions{gap:6px;margin-left:auto;align-items:center}
+  .actions .btn:not(.primary){width:36px;height:36px;padding:0;display:inline-grid;place-items:center}
+  .actions .btn:not(.primary) .lbl{display:none}
+  .actions .btn.primary{height:36px;white-space:nowrap}
+  .period{min-width:0;white-space:nowrap}
+}
+@media (min-width:1500px){
+  .actions .btn:not(.primary){width:auto;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+  .actions .btn:not(.primary) .lbl{display:inline}
+}
+.actions .acct{height:36px;padding:2px 12px 2px 2px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none;border-radius:999px}
+.actions .acct .av{width:30px;height:30px;background:#fff;color:var(--blue);box-shadow:none}
+@media (max-width:1300px){.actions .acct .nm{display:none}.actions .acct{padding:2px}}
+.top{padding:24px 30px 22px}
+@media (max-width:1250px) and (min-width:641px){.seg button{padding:7px 7px;letter-spacing:.03em}.top::after{display:none}.bar{column-gap:8px}}

@@ -153,7 +153,7 @@
     let b = A("acct");
     if (!b) {
       b = document.createElement("button"); b.id = "acct"; b.className = "acct"; b.type = "button";
-      document.querySelector(".top").appendChild(b);
+      document.querySelector(".actions").appendChild(b);
       b.onclick = openAcct;
     }
     const ini = (me.name || me.email).split(/[\s.@]+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("");
