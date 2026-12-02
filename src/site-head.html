@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1f4f8f">
 <title>Cronograma GQ</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="logo-g.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -42,6 +42,14 @@ body{margin:0}
 .uchips .chipf{padding:3px 8px;font-size:11px}
 .mun{padding:2px 0 10px;border-bottom:1px solid var(--line)}
 .mrow{border-bottom:0}
+
+/* logo Globalpack (só na versão do site) */
+.bar::before{width:150px;height:34px;border-radius:0;box-shadow:none;background:url("logo-globalpack-branco.png") left center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(7,28,62,.35))}
+@media (max-width:1100px){.bar::before{width:34px;background-image:url("logo-g-branco.png")}}
+@media (max-width:640px){.bar::before{display:none}}
+.auth-card .brand{display:none}
+.auth-card .logo{display:block;height:34px;width:auto;margin-bottom:4px}
+.pp-h b::before{content:"";display:inline-block;width:110px;height:17px;margin-right:10px;vertical-align:-2px;background:url("logo-globalpack.png") left center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
 </head>
 <body>
