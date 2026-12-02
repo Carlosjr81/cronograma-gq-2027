@@ -9,3 +9,5 @@ src/multiano.py
 supabase/parte1.sql
 supabase/parte2.sql
 src/outlook_ics.py
+src/svg/prev.html
+src/svg/prev.png
