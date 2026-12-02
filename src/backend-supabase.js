@@ -119,8 +119,8 @@
     },
   };
   user = { profiles: async ids => { const { data } = await sb.rpc("member_names", { ids }); return Object.fromEntries((data || []).map(r => [r.user_id, { name: r.name }])); } };
-  saveFile = async (filename, data) => {
-    const url = URL.createObjectURL(new Blob([data], { type: "text/csv;charset=utf-8" }));
+  saveFile = async (filename, data, mime) => {
+    const url = URL.createObjectURL(new Blob([data], { type: mime || "text/csv;charset=utf-8" }));
     const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
@@ -128,7 +128,27 @@
   document.addEventListener("visibilitychange", () => { if (started && document.visibilityState === "visible") refresh(); });
 
   // ---------- conta e usuários ----------
-  let me = null;
+  let me = null, ALL_UN = {};
+  const unitChips = (sel, key) => `<div class="uchips" data-uk="${esc(key)}"><button type="button" class="chipf all" data-u="*" aria-pressed="${!sel}">Todas</button>` +
+    Object.entries(ALL_UN).map(([u, x]) => `<button type="button" class="chipf" data-u="${u}" aria-pressed="${!sel || sel.includes(u)}" style="color:var(--u-${u})" title="${esc(x.n)}"><span class="sw" style="background:var(--u-${u})"></span>${esc(SIG[u])}</button>`).join("") + `</div>`;
+  function readChips(box) {
+    const on = [...box.querySelectorAll("[data-u]:not([data-u='*'])")].filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.u);
+    return on.length === Object.keys(ALL_UN).length ? null : on;
+  }
+  function wireChips(box, onChange) {
+    box.querySelectorAll("[data-u]").forEach(b => b.onclick = () => {
+      const all = box.querySelector("[data-u='*']"), items = [...box.querySelectorAll("[data-u]:not([data-u='*'])")];
+      if (b.dataset.u === "*") items.forEach(x => x.setAttribute("aria-pressed", "true"));
+      else {
+        const allOn = items.every(x => x.getAttribute("aria-pressed") === "true");
+        if (allOn) items.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+        else b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        if (!items.some(x => x.getAttribute("aria-pressed") === "true")) b.setAttribute("aria-pressed", "true");
+      }
+      all.setAttribute("aria-pressed", items.every(x => x.getAttribute("aria-pressed") === "true"));
+      onChange && onChange(readChips(box));
+    });
+  }
   function acctButton() {
     let b = A("acct");
     if (!b) {
@@ -143,9 +163,9 @@
   const ROLE = { owner: "Responsável (dono)", requester: "Colaborador · vê e pede alterações", viewer: "Leitor · só vê" };
   async function openAcct() {
     A("acct-err").textContent = ""; A("acct-pw1").value = A("acct-pw2").value = "";
-    A("acct-me").innerHTML = `<b>${esc(me.name || "")}</b> · ${esc(me.email)}<br>${esc(ROLE[me.role] || "")}`;
+    A("acct-me").innerHTML = `<b>${esc(me.name || "")}</b> · ${esc(me.email)}<br>${esc(ROLE[me.role] || "")}` + (me.role !== "owner" ? `<br>Unidades: ${esc(Array.isArray(me.units) && me.units.length ? me.units.map(u => ALL_UN[u]?.n || u).join(", ") : "todas")}` : "");
     A("acct-users").hidden = me.role !== "owner";
-    if (me.role === "owner") await loadUsers();
+    if (me.role === "owner") { if (!A("nu-units").firstChild) { A("nu-units").innerHTML = unitChips(null, "novo"); wireChips(A("nu-units").querySelector(".uchips")); } await loadUsers(); }
     A("acctdlg").showModal();
   }
   A("acct-pw-save").onclick = async () => {
@@ -161,13 +181,14 @@
   }
   async function loadUsers() {
     const [{ data: mem }, { data: asks }] = await Promise.all([
-      sb.from("members").select("email,name,role,last_seen,invited_at").order("role").order("name"),
+      sb.from("members").select("email,name,role,units,last_seen,invited_at").order("role").order("name"),
       sb.from("access_requests").select("email,name,at").order("at"),
     ]);
     A("acct-asks").innerHTML = (asks || []).length ? `<p class="note" style="margin:0 0 4px"><b>Pedidos de acesso</b></p>` + asks.map(a => `<div class="mrow"><div><b>${esc(a.name || "")}</b><div class="e">${esc(a.email)}</div></div><button class="btn primary" type="button" data-ok="${esc(a.email)}" data-nm="${esc(a.name || "")}">Liberar</button><button class="btn" type="button" data-ign="${esc(a.email)}">Ignorar</button></div>`).join("") : "";
     A("acct-list").innerHTML = (mem || []).map(m => `<div class="mrow"><div><b>${esc(m.name || "—")}</b><div class="e">${esc(m.email)} · ${m.last_seen ? "último acesso " + new Date(m.last_seen).toLocaleDateString("pt-BR") : "ainda não entrou"}</div></div>` +
       (m.role === "owner" ? `<span class="note">Dono</span><span></span>` :
         `<select data-role="${esc(m.email)}" aria-label="Acesso de ${esc(m.name || m.email)}"><option value="requester"${m.role === "requester" ? " selected" : ""}>Colaborador</option><option value="viewer"${m.role === "viewer" ? " selected" : ""}>Leitor</option></select><button class="btn danger" type="button" data-del="${esc(m.email)}" aria-label="Remover">✕</button>`) + `</div>` +
+      (m.role !== "owner" ? `<div class="mun"><span class="note">Unidades que vê:</span>${unitChips(m.units, m.email)}</div>` : "") +
       (m.role !== "owner" && !m.last_seen ? `<button class="linkbtn" type="button" data-resend="${esc(m.email)}" data-nm="${esc(m.name || "")}">Reenviar link para ${esc(m.email)}</button>` : "")).join("");
     const dot = A("acct-dot"); if (dot) { dot.hidden = !(asks || []).length; dot.textContent = (asks || []).length; }
     A("acct-asks").querySelectorAll("[data-ok]").forEach(b => b.onclick = async () => {
@@ -181,6 +202,10 @@
       const { error } = await sb.from("members").update({ role: s.value }).eq("email", s.dataset.role);
       toast(error ? "Não foi possível mudar o acesso" : "Acesso atualizado");
     });
+    A("acct-list").querySelectorAll(".uchips").forEach(box => wireChips(box, async units => {
+      const { error } = await sb.from("members").update({ units }).eq("email", box.dataset.uk);
+      toast(error ? "Não foi possível salvar as unidades" : (units ? `Unidades: ${units.map(u => SIG[u]).join(", ")}` : "Todas as unidades"));
+    }));
     A("acct-list").querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Remover?"; return; }
       const { error } = await sb.from("members").delete().eq("email", b.dataset.del);
@@ -195,12 +220,13 @@
     const email = A("nu-email").value.trim().toLowerCase(), name = A("nu-name").value.trim(), role = A("nu-role").value;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return A("acct-err").textContent = "Digite um e-mail válido.";
     A("nu-add").disabled = true;
-    const { error } = await sb.from("members").upsert({ email, name: name || null, role });
+    const units = readChips(A("nu-units").querySelector(".uchips"));
+    const { error } = await sb.from("members").upsert({ email, name: name || null, role, units });
     if (error) { A("nu-add").disabled = false; return A("acct-err").textContent = pt(error); }
     await sb.from("access_requests").delete().eq("email", email);
     const r = await invite(email, name);
     A("nu-add").disabled = false;
-    A("nu-email").value = A("nu-name").value = "";
+    A("nu-email").value = A("nu-name").value = ""; A("nu-units").innerHTML = unitChips(null, "novo"); wireChips(A("nu-units").querySelector(".uchips"));
     A("acct-err").textContent = r.error ? `Cadastrado, mas o e-mail não saiu agora (${pt(r.error)}). Use “Reenviar link” depois.` : "";
     toast(r.error ? "Cadastrado" : "Cadastrado e link enviado");
     loadUsers();
@@ -223,11 +249,14 @@
     me = { ...role, id: session.user.id };
     const { data: meta } = await sb.from("meta").select("value").eq("key", "static").maybeSingle();
     STATIC = meta?.value || { un: {}, fer: {} };
+    ALL_UN = { ...STATIC.un };
+    if (me.role !== "owner" && Array.isArray(me.units) && me.units.length)
+      STATIC.un = Object.fromEntries(Object.entries(STATIC.un).filter(([u]) => me.units.includes(u)));
     loadPrefs(); unitColors();
     $("f-u").innerHTML = Object.entries(STATIC.un).map(([u, x]) => `<option value="${u}">${esc(x.n)}</option>`).join("");
     renderFilters();
     A("auth").hidden = true; A("app").hidden = false;
-    $("csv").hidden = false;
+    $("csv").hidden = false; ICS_OK = true; $("ics").hidden = false;
     myId = me.id; isOwner = me.role === "owner"; canRequest = me.role === "requester";
     acctButton();
     applyPerm();

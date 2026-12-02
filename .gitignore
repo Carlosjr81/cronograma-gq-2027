@@ -6,3 +6,6 @@ supabase/revisao_importacao.csv
 supabase/importar_planilha.py
 supabase/import_historico.json
 src/multiano.py
+supabase/parte1.sql
+supabase/parte2.sql
+src/outlook_ics.py

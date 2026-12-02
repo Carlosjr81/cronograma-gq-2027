@@ -36,6 +36,10 @@ body{margin:0}
 @media (max-width:520px){.inl{grid-template-columns:1fr}}
 .inl input,.inl select{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px;width:100%}
 @media (max-width:640px){.acct .nm{display:none}.acct{padding:3px}}
+.uchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.uchips .chipf{padding:3px 8px;font-size:11px}
+.mun{padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.mrow{border-bottom:0}
 </style>
 </head>
 <body>
@@ -300,6 +304,123 @@ dialog h2{font-size:20px}
 .pl .u{font-family:var(--f-mono);font-weight:700}
 .pl .x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl .none{border:0;color:#777;display:block}
+/*__TEMA3D__*/
+/* ===== Tema "relevo": profundidade com sombras em camadas, brilho de borda e faixa de cabeçalho ===== */
+:root{
+  --bg:#e9eef5; --surface:#ffffff; --surface-2:#f1f4f9; --line:#d6deea; --fg:#13233b; --muted:#56657a;
+  --accent:#1c4f9c; --accent-2:#2f6fd0; --gold:#c99a2e;
+  --hero-1:#0b1f3a; --hero-2:#14396b; --hero-3:#1f5aa6;
+  --lift-1:0 1px 0 rgba(255,255,255,.95) inset, 0 1px 2px rgba(15,35,70,.06), 0 6px 14px -8px rgba(15,35,70,.22);
+  --lift-2:0 1px 0 rgba(255,255,255,.95) inset, 0 2px 4px rgba(15,35,70,.05), 0 18px 36px -18px rgba(15,40,90,.42), 0 6px 12px -8px rgba(15,40,90,.16);
+  --press:inset 0 2px 5px rgba(10,30,60,.22), inset 0 -1px 0 rgba(255,255,255,.4);
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b121c; --surface:#151f2d; --surface-2:#1a2636; --line:#26354a; --fg:#e7edf6; --muted:#9aa9bd; --accent:#7fb0ef; --accent-2:#a9c9f5; --gold:#e5bd5c;
+  --hero-1:#081425; --hero-2:#0f2a50; --hero-3:#18447f;
+  --lift-1:0 1px 0 rgba(255,255,255,.05) inset, 0 6px 14px -8px rgba(0,0,0,.7);
+  --lift-2:0 1px 0 rgba(255,255,255,.06) inset, 0 18px 36px -18px rgba(0,0,0,.85), 0 6px 12px -8px rgba(0,0,0,.6);
+  --press:inset 0 2px 6px rgba(0,0,0,.6);}}
+:root[data-theme="dark"]{
+  --bg:#0b121c; --surface:#151f2d; --surface-2:#1a2636; --line:#26354a; --fg:#e7edf6; --muted:#9aa9bd; --accent:#7fb0ef; --accent-2:#a9c9f5; --gold:#e5bd5c;
+  --hero-1:#081425; --hero-2:#0f2a50; --hero-3:#18447f;
+  --lift-1:0 1px 0 rgba(255,255,255,.05) inset, 0 6px 14px -8px rgba(0,0,0,.7);
+  --lift-2:0 1px 0 rgba(255,255,255,.06) inset, 0 18px 36px -18px rgba(0,0,0,.85), 0 6px 12px -8px rgba(0,0,0,.6);
+  --press:inset 0 2px 6px rgba(0,0,0,.6);}
+
+body{background:
+  radial-gradient(1200px 500px at 85% -120px, color-mix(in srgb,var(--accent-2) 14%,transparent), transparent 70%),
+  radial-gradient(900px 420px at -10% 10%, color-mix(in srgb,var(--gold) 9%,transparent), transparent 70%),
+  var(--bg); background-attachment:fixed}
+
+/* faixa de cabeçalho */
+.top{background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 55%,var(--hero-3) 100%);color:#fff;border-radius:18px;padding:22px 24px 20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 -2px 0 rgba(0,0,0,.25) inset, 0 22px 40px -22px rgba(8,25,55,.75), 0 8px 16px -10px rgba(8,25,55,.4);
+  position:relative;overflow:hidden;margin-bottom:14px}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 45%);pointer-events:none}
+.top::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,46,.35),transparent 65%);pointer-events:none}
+.top .eyebrow{color:#c7d6ee;letter-spacing:.16em}
+.top h1{color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.15),0 2px 0 rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.35)}
+.top h1 #h-year{color:#f3d58a;text-shadow:0 1px 0 rgba(255,240,200,.3),0 2px 0 rgba(90,60,0,.45),0 6px 16px rgba(0,0,0,.35)}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);color:#d7e3f5;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 10px -6px rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+.stat b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.stat i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.acct{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border-color:rgba(255,255,255,.3);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 14px -8px rgba(0,0,0,.6)}
+.acct .av{background:linear-gradient(180deg,#f3d58a,#c99a2e);color:#3a2a05;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px rgba(0,0,0,.3)}
+
+/* barra de controles */
+.bar{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px) saturate(1.2);border-bottom:0;border-radius:14px;padding:8px 10px;margin-inline:-4px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 10px 22px -18px rgba(15,35,70,.45)}
+.seg{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--line);border-radius:12px;padding:4px;box-shadow:var(--press)}
+.seg button{border-radius:9px;transition:background .15s,box-shadow .15s,color .15s}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.2) inset,0 4px 10px -4px rgba(20,60,130,.7);text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.btn{background:linear-gradient(180deg,var(--surface),var(--surface-2));border-color:var(--line);border-radius:10px;box-shadow:var(--lift-1);transition:transform .08s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--lift-2)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:var(--press)}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),var(--accent));border-color:color-mix(in srgb,var(--accent) 80%,#000);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3);
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 8px 16px -8px rgba(20,60,130,.75)}
+.btn.danger{background:linear-gradient(180deg,var(--surface),var(--surface-2))}
+.ftoggle[aria-expanded="true"]{background:linear-gradient(180deg,#24344d,#13233b);color:#fff}
+#year{background:linear-gradient(180deg,var(--surface),var(--surface-2));color:var(--fg)}
+.period{text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(15,35,70,.15)}
+.chipf{background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--lift-1)}
+.chipf.all[aria-pressed="true"]{background:linear-gradient(180deg,#24344d,#13233b);color:#fff}
+
+/* painéis em relevo */
+.panel,.wd,.dcard,.empty{background:linear-gradient(180deg,var(--surface) 0%,color-mix(in srgb,var(--surface) 92%,var(--surface-2)) 100%);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:16px;box-shadow:var(--lift-2)}
+.side h3{font-size:15px;letter-spacing:.01em;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--line);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.side h3::before{content:"";display:inline-block;width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--accent));margin-right:8px;vertical-align:-1px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.side h3{display:block}
+.side h3 small{float:right}
+.alert{border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 14px -10px rgba(15,35,70,.45)}
+.upi{border-radius:10px}
+.upi:hover{background:var(--surface-2);box-shadow:var(--lift-1)}
+.cd{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 3px 8px -4px rgba(15,35,70,.35);border-radius:9px}
+
+/* calendário do mês */
+.cal{border-radius:16px;border:1px solid var(--line);box-shadow:var(--lift-2);background:var(--line)}
+.cal .h{background:linear-gradient(180deg,#1a3a66,#132c50);color:#dbe6f6;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.cell{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 94%,var(--surface-2)));transition:background .12s,box-shadow .12s}
+.cell:hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent-2) 40%,transparent);background:var(--surface)}
+.cell.we{background:linear-gradient(180deg,var(--surface-2),color-mix(in srgb,var(--surface-2) 90%,var(--bg)))}
+.cell.today{box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 18px -6px color-mix(in srgb,var(--gold) 70%,transparent)}
+.cell.today .dn span{background:linear-gradient(180deg,#f3d58a,var(--gold));color:#3a2a05;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.chip{border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--cb) 70%,#fff),var(--cb));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px -2px rgba(15,35,70,.35)}
+.card{border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--cb) 65%,#fff),var(--cb));box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 12px -8px rgba(15,35,70,.45)}
+.wd.today{border-color:var(--gold);box-shadow:var(--lift-2),0 0 0 2px color-mix(in srgb,var(--gold) 60%,transparent)}
+.wd header b,.dayhead .big{text-shadow:0 1px 0 rgba(255,255,255,.9),0 3px 10px rgba(15,35,70,.18)}
+.dcard{border-left-width:6px}
+.dcard h2{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.tag{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 3px rgba(15,35,70,.2)}
+
+/* visão Ano */
+.lane{background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--press);border-radius:8px}
+.lane .b{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 5px -1px rgba(0,0,0,.35);border-radius:4px}
+.lane .today{border-left-color:var(--gold);box-shadow:0 0 8px var(--gold)}
+.mini h3{font-size:15px}
+.md.has{background:linear-gradient(180deg,color-mix(in srgb,var(--cb) 60%,#fff),var(--cb));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 5px -2px rgba(15,35,70,.4)}
+
+/* lista */
+table.l th{background:linear-gradient(180deg,#1a3a66,#132c50);color:#dbe6f6;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+table.l th:first-child{border-top-left-radius:10px} table.l th:last-child{border-top-right-radius:10px}
+table.l tr.mrow td{color:var(--accent);border-bottom:2px solid var(--gold);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+table.l tr.r:hover td{background:color-mix(in srgb,var(--accent-2) 7%,var(--surface))}
+
+/* diálogos */
+dialog{border-radius:18px;box-shadow:0 30px 60px -20px rgba(8,25,55,.6),0 10px 20px -10px rgba(8,25,55,.4),0 1px 0 rgba(255,255,255,.9) inset}
+dialog h2{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.field input,.field select,.field textarea{box-shadow:var(--press);border-radius:9px}
+.toast{background:linear-gradient(180deg,#24344d,#13233b);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .period,:root:not([data-theme="light"]) .side h3,:root:not([data-theme="light"]) .wd header b,:root:not([data-theme="light"]) .dayhead .big,:root:not([data-theme="light"]) .dcard h2,:root:not([data-theme="light"]) table.l tr.mrow td,:root:not([data-theme="light"]) dialog h2{text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  :root:not([data-theme="light"]) .bar{box-shadow:0 10px 22px -18px rgba(0,0,0,.9)}
+  :root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .md.has{background:var(--cb)}}
+@media (max-width:640px){.top{padding:14px 14px 12px;border-radius:14px}.bar{margin-inline:0}}
+@media print{.top,.bar{box-shadow:none}}
+
 @media (prefers-reduced-motion:no-preference){.view{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
 </style>
 
@@ -372,6 +493,7 @@ dialog h2{font-size:20px}
         <input id="nu-email" type="email" placeholder="E-mail da pessoa" autocomplete="off">
         <input id="nu-name" placeholder="Nome" maxlength="80" autocomplete="off">
         <select id="nu-role"><option value="requester">Colaborador · vê e pede alterações</option><option value="viewer">Leitor · só vê</option></select>
+        <div style="grid-column:1/-1"><span class="note">Unidades que a pessoa vai ver (pode marcar várias):</span><div id="nu-units"></div></div>
         <button class="btn primary" type="button" id="nu-add">Cadastrar e enviar link</button>
       </div>
       <div id="acct-list"></div>
@@ -403,6 +525,7 @@ dialog h2{font-size:20px}
     <div class="actions">
       <button class="btn ftoggle" id="ftoggle" aria-expanded="false" aria-controls="filters"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13M4 8h8M6.5 13h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="lbl">Filtros</span><b class="fbadge" id="fbadge" hidden></b></button>
       <button class="btn" id="print" aria-label="Imprimir"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><path d="M4 6V1.5h8V6M4 12H2V6.5h12V12h-2M4.5 9.5h7v5h-7z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><span class="lbl"> Imprimir</span></button>
+      <button class="btn" id="ics" hidden aria-label="Adicionar ao meu Outlook" title="Adicionar os eventos ao meu calendário do Outlook"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><rect x="1.5" y="2.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M1.5 6h13M5 1v3M11 1v3M8 8.2v4.6M5.7 10.5h4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="lbl"> Outlook</span></button>
       <button class="btn" id="csv" hidden aria-label="Exportar CSV"><span class="lbl">Exportar </span>CSV</button>
       <button class="btn primary" id="add" hidden>+<span class="lbl" id="add-lbl"> Novo evento</span></button>
     </div>
@@ -464,6 +587,26 @@ dialog h2{font-size:20px}
     </div>
     <p class="note" id="p-info"></p>
     <div class="dactions"><span></span><div><button type="button" class="btn" id="p-cancel">Cancelar</button><button type="submit" class="btn primary">Imprimir</button></div></div>
+  </form>
+</dialog>
+<dialog id="idlg" aria-labelledby="i-title">
+  <form id="iform" method="dialog">
+    <h2 id="i-title">Adicionar ao meu Outlook</h2>
+    <p class="note" style="margin:0">Opcional. Baixa um arquivo de calendário só com os eventos que você escolher. Seu calendário fica do jeito que você quiser.</p>
+    <div class="field full"><label>Quais eventos</label>
+      <div class="seg" id="i-per" role="radiogroup"><button type="button" data-p="fut">Próximos</button><button type="button" data-p="ano">Ano na tela</button><button type="button" data-p="tudo">Todos os anos</button></div>
+    </div>
+    <label class="field full" style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="i-flt" checked style="width:auto"> Só as unidades e tipos marcados nos Filtros</label>
+    <label class="field full" style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="i-via" style="width:auto"> Incluir os dias de viagem</label>
+    <p class="note" id="i-info" style="margin:0"></p>
+    <details class="note"><summary style="cursor:pointer;font-weight:600">Como importar</summary>
+      <ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px">
+        <li><b>Outlook no computador:</b> abra o arquivo baixado e confirme. Os eventos vão para o seu calendário.</li>
+        <li><b>Outlook na web (Outlook.com / Office 365):</b> Calendário → Adicionar calendário → Carregar do arquivo.</li>
+        <li><b>Celular:</b> toque no arquivo baixado e escolha o calendário do Outlook.</li>
+        <li>Para atualizar depois, baixe de novo. Cada evento tem um código fixo; no Outlook do computador ele é atualizado em vez de duplicado.</li>
+      </ul></details>
+    <div class="dactions"><span></span><div><button type="button" class="btn" id="i-cancel">Cancelar</button><button type="submit" class="btn primary">Baixar para o Outlook</button></div></div>
   </form>
 </dialog>
 <div id="printout" aria-hidden="true"></div>
@@ -682,7 +825,7 @@ function vDia(){
     const e=x.e, dia=diffDays(e.A,d)+1, tot=diffDays(e.A,e.B)+1;
     const passos=[...(INSTR[e.t]||INSTR.CLI)[30],...(INSTR[e.t]||INSTR.CLI)[7],...(e.t==="CERT"?Object.entries(EXTRA).filter(([kk])=>e.n.toLowerCase().includes(kk.toLowerCase())).map(([,v])=>v):[])];
     const by = e.by && profiles[e.by] ? (profiles[e.by].name||"alguém") : "";
-    h += `<article class="dcard t-${e.t}"><div class="row"><span class="tag">${TIPOS[e.t]}${tot>1?` · dia ${dia} de ${tot}`:""}</span>${canWrite?`<button class="btn" data-edit="${esc(e.id)}">${EDIT_LBL}</button>`:""}</div><h2>${ut(e.u)}${esc(e.n)}</h2>
+    h += `<article class="dcard t-${e.t}"><div class="row"><span class="tag">${TIPOS[e.t]}${tot>1?` · dia ${dia} de ${tot}`:""}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${ICS_OK?`<button class="btn" data-ics="${esc(e.id)}" title="Adicionar este evento ao meu Outlook">+ Outlook</button>`:""}${canWrite?`<button class="btn" data-edit="${esc(e.id)}">${EDIT_LBL}</button>`:""}</span></div><h2>${ut(e.u)}${esc(e.n)}</h2>
       <div class="meta"><span>Unidade: <b style="color:var(--u-${e.u})">${esc(u.n)}</b></span><span>Período: <b class="mono">${dd(e.A)}${tot>1?" a "+dd(e.B):""}</b></span>${e.o?`<span>Responsável: <b>${esc(e.o)}</b></span>`:""}${isDate(e.v)?`<span>Certificado vence: <b class="mono">${dd(pd(e.v))}/${e.v.slice(0,4)}</b></span>`:""}${e.st?`<span>Status: <b>${esc(e.st)}</b></span>`:""}${e.r?`<span>Resultado: <b>${esc(e.r)}</b></span>`:""}${e.u!=="VIN"?`<span>Deslocamento: <b>${esc(u.m)}, ~${u.h}h</b></span>`:""}</div>
       ${e.obs?`<div class="note">${esc(e.obs)}</div>`:""}
       ${e.B>=REAL_TODAY&&e.st!=="Cancelado"?`<div><b>Checklist de preparação</b><ul>${passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
@@ -728,6 +871,7 @@ function render(){
   if(ysel.dataset.k!==yl.join()){ ysel.innerHTML=yl.map(y=>`<option value="${y}">${y}</option>`).join(""); ysel.dataset.k=yl.join(); }
   ysel.value=YR();
   el.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",ev=>{ ev.stopPropagation(); openForm(EV.find(e=>e.id===b.dataset.edit)); }));
+  el.querySelectorAll("[data-ics]").forEach(b=>b.addEventListener("click",ev=>{ ev.stopPropagation(); const e=EV.find(x=>x.id===b.dataset.ics); if(e) baixarIcs([e],`${e.a} ${e.n}`); }));
   el.querySelectorAll("[data-new]").forEach(b=>b.addEventListener("click",ev=>{ ev.stopPropagation(); openForm(null,b.dataset.new); }));
   el.querySelectorAll("[data-d]").forEach(x=>{ const go=()=>{ state.cur=pd(x.dataset.d); setView("dia"); }; x.addEventListener("click",go); x.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target===x) go(); }); });
   el.querySelectorAll("[data-m]").forEach(x=>{ const go=()=>{ state.cur=new Date(YR(),+x.dataset.m,1); setView("mes"); }; x.onclick=go; x.onkeydown=e=>{if(e.key==="Enter")go();}; });
@@ -857,6 +1001,53 @@ $("csv").onclick = async () => {
   try{ await saveFile(`cronograma-${YR()}.csv`,"\ufeff"+lines.join("\r\n")); }
   catch(e){ if(e?.code!=="declined") toast("Não foi possível exportar aqui."); }
 };
+
+// ---------- Outlook (.ics opcional) ----------
+let ICS_OK = false;
+const icsEsc = t => String(t??"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
+const icsDate = d => key(d).replace(/-/g,"");
+function icsFold(line){ const out=[]; let l=line; while(l.length>73){ out.push(l.slice(0,73)); l=" "+l.slice(73); } out.push(l); return out.join("\r\n"); }
+function icsText(evs, trips){
+  const now=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Garantia da Qualidade//Cronograma GQ//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Cronograma GQ","X-WR-TIMEZONE:America/Sao_Paulo"];
+  const site = location.origin && location.origin.startsWith("http") ? location.origin+location.pathname : "";
+  evs.forEach(e=>{
+    const u=STATIC.un[e.u]||{n:e.u};
+    const desc=[`${TIPOS[e.t]} – ${e.n}`,`Unidade: ${u.n}`,e.o?`Responsável/organismo: ${e.o}`:"",e.st?`Status: ${e.st}`:"",e.r?`Resultado: ${e.r}`:"",isDate(e.v)?`Certificado vence: ${e.v.split("-").reverse().join("/")}`:"",e.obs?`Obs.: ${e.obs}`:"",site?`Calendário: ${site}`:""].filter(Boolean).join("\n");
+    L.push("BEGIN:VEVENT",`UID:${e.id}@cronograma-gq`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${icsDate(e.A)}`,`DTEND;VALUE=DATE:${icsDate(add(e.B,1))}`,
+      icsFold(`SUMMARY:${icsEsc((e.st==="Cancelado"?"[CANCELADO] ":"")+TIPOS[e.t]+": "+e.n+" · "+city(e.u))}`),icsFold(`LOCATION:${icsEsc(u.n)}`),icsFold(`DESCRIPTION:${icsEsc(desc)}`),`CATEGORIES:${icsEsc("GQ "+TIPOS[e.t])}`,"TRANSP:TRANSPARENT");
+    if(e.A>REAL_TODAY && e.st!=="Cancelado") L.push("BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsEsc(TIPOS[e.t]+": "+e.n)}`,`TRIGGER:${e.t==="TRE"?"-P1D":"-P7D"}`,"END:VALARM");
+    L.push("END:VEVENT");
+  });
+  (trips||[]).forEach((t,i)=>{
+    const u=STATIC.un[t.u];
+    L.push("BEGIN:VEVENT",`UID:via-${t.u}-${key(t.A)}@cronograma-gq`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${icsDate(t.A)}`,`DTEND;VALUE=DATE:${icsDate(add(t.A,1))}`,
+      icsFold(`SUMMARY:${icsEsc("Viagem: Vinhedo → "+city(t.u))}`),icsFold(`DESCRIPTION:${icsEsc(`Modo: ${u.m} (~${u.h}h)\nRota: ${u.d}\nRetorno: ${dd(t.B)}\nNesta viagem: ${t.ev.join(" · ")}`)}`),"CATEGORIES:GQ Viagem","TRANSP:TRANSPARENT","END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return L.join("\r\n")+"\r\n";
+}
+async function baixarIcs(evs, nome, trips){
+  if(!evs.length && !(trips||[]).length) return toast("Nenhum evento para adicionar.");
+  const arq = "cronograma-gq-"+String(nome).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,60)+".ics";
+  try{ await saveFile(arq, icsText(evs, trips), "text/calendar;charset=utf-8"); toast(evs.length===1&&!(trips||[]).length?"Abra o arquivo para adicionar ao Outlook":`${evs.length} eventos prontos: abra o arquivo no Outlook`); }
+  catch(e){ toast("Não foi possível gerar o arquivo agora."); }
+}
+let iPer="fut";
+function iSel(){
+  const flt=$("i-flt").checked, ok=e=>!flt||vis(e);
+  let evs=EV.filter(e=>ok(e)&&e.st!=="Cancelado"), trips=$("i-via").checked?TR.filter(t=>!flt||state.units.has(t.u)):[];
+  if(iPer==="fut"){ evs=evs.filter(e=>e.B>=REAL_TODAY); trips=trips.filter(t=>t.B>=REAL_TODAY); }
+  if(iPer==="ano"){ evs=evs.filter(e=>inYear(e)); trips=trips.filter(t=>t.A.getFullYear()===YR()); }
+  trips=trips.filter(t=>STATIC.un[t.u]?.prev);
+  return {evs,trips};
+}
+function iInfo(){ $("i-per").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===iPer)); const {evs,trips}=iSel(); $("i-info").textContent=`${evs.length} evento${evs.length!==1?"s":""}${trips.length?` e ${trips.length} dia${trips.length!==1?"s":""} de viagem`:""} serão adicionados.`; }
+$("i-per").querySelectorAll("button").forEach(b=>b.onclick=()=>{ iPer=b.dataset.p; iInfo(); });
+$("i-flt").onchange=$("i-via").onchange=iInfo;
+$("i-cancel").onclick=()=>$("idlg").close();
+$("ics").onclick=()=>{ iInfo(); $("idlg").showModal(); };
+$("iform").addEventListener("submit",ev=>{ ev.preventDefault(); const {evs,trips}=iSel(); $("idlg").close(); baixarIcs(evs, iPer==="ano"?String(YR()):iPer==="fut"?"proximos":"todos", trips); });
 
 // ---------- impressão (vários meses por folha A4 deitada) ----------
 const PLAYOUT = {2:[2,1,120,4],3:[3,1,115,4],4:[2,2,52,3],6:[3,2,54,2]}; // colunas, linhas, altura do calendário (mm) com lista, barras por dia
@@ -1068,8 +1259,8 @@ renderFilters(); renderAll();
     },
   };
   user = { profiles: async ids => { const { data } = await sb.rpc("member_names", { ids }); return Object.fromEntries((data || []).map(r => [r.user_id, { name: r.name }])); } };
-  saveFile = async (filename, data) => {
-    const url = URL.createObjectURL(new Blob([data], { type: "text/csv;charset=utf-8" }));
+  saveFile = async (filename, data, mime) => {
+    const url = URL.createObjectURL(new Blob([data], { type: mime || "text/csv;charset=utf-8" }));
     const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
@@ -1077,7 +1268,27 @@ renderFilters(); renderAll();
   document.addEventListener("visibilitychange", () => { if (started && document.visibilityState === "visible") refresh(); });
 
   // ---------- conta e usuários ----------
-  let me = null;
+  let me = null, ALL_UN = {};
+  const unitChips = (sel, key) => `<div class="uchips" data-uk="${esc(key)}"><button type="button" class="chipf all" data-u="*" aria-pressed="${!sel}">Todas</button>` +
+    Object.entries(ALL_UN).map(([u, x]) => `<button type="button" class="chipf" data-u="${u}" aria-pressed="${!sel || sel.includes(u)}" style="color:var(--u-${u})" title="${esc(x.n)}"><span class="sw" style="background:var(--u-${u})"></span>${esc(SIG[u])}</button>`).join("") + `</div>`;
+  function readChips(box) {
+    const on = [...box.querySelectorAll("[data-u]:not([data-u='*'])")].filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.u);
+    return on.length === Object.keys(ALL_UN).length ? null : on;
+  }
+  function wireChips(box, onChange) {
+    box.querySelectorAll("[data-u]").forEach(b => b.onclick = () => {
+      const all = box.querySelector("[data-u='*']"), items = [...box.querySelectorAll("[data-u]:not([data-u='*'])")];
+      if (b.dataset.u === "*") items.forEach(x => x.setAttribute("aria-pressed", "true"));
+      else {
+        const allOn = items.every(x => x.getAttribute("aria-pressed") === "true");
+        if (allOn) items.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+        else b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        if (!items.some(x => x.getAttribute("aria-pressed") === "true")) b.setAttribute("aria-pressed", "true");
+      }
+      all.setAttribute("aria-pressed", items.every(x => x.getAttribute("aria-pressed") === "true"));
+      onChange && onChange(readChips(box));
+    });
+  }
   function acctButton() {
     let b = A("acct");
     if (!b) {
@@ -1092,9 +1303,9 @@ renderFilters(); renderAll();
   const ROLE = { owner: "Responsável (dono)", requester: "Colaborador · vê e pede alterações", viewer: "Leitor · só vê" };
   async function openAcct() {
     A("acct-err").textContent = ""; A("acct-pw1").value = A("acct-pw2").value = "";
-    A("acct-me").innerHTML = `<b>${esc(me.name || "")}</b> · ${esc(me.email)}<br>${esc(ROLE[me.role] || "")}`;
+    A("acct-me").innerHTML = `<b>${esc(me.name || "")}</b> · ${esc(me.email)}<br>${esc(ROLE[me.role] || "")}` + (me.role !== "owner" ? `<br>Unidades: ${esc(Array.isArray(me.units) && me.units.length ? me.units.map(u => ALL_UN[u]?.n || u).join(", ") : "todas")}` : "");
     A("acct-users").hidden = me.role !== "owner";
-    if (me.role === "owner") await loadUsers();
+    if (me.role === "owner") { if (!A("nu-units").firstChild) { A("nu-units").innerHTML = unitChips(null, "novo"); wireChips(A("nu-units").querySelector(".uchips")); } await loadUsers(); }
     A("acctdlg").showModal();
   }
   A("acct-pw-save").onclick = async () => {
@@ -1110,13 +1321,14 @@ renderFilters(); renderAll();
   }
   async function loadUsers() {
     const [{ data: mem }, { data: asks }] = await Promise.all([
-      sb.from("members").select("email,name,role,last_seen,invited_at").order("role").order("name"),
+      sb.from("members").select("email,name,role,units,last_seen,invited_at").order("role").order("name"),
       sb.from("access_requests").select("email,name,at").order("at"),
     ]);
     A("acct-asks").innerHTML = (asks || []).length ? `<p class="note" style="margin:0 0 4px"><b>Pedidos de acesso</b></p>` + asks.map(a => `<div class="mrow"><div><b>${esc(a.name || "")}</b><div class="e">${esc(a.email)}</div></div><button class="btn primary" type="button" data-ok="${esc(a.email)}" data-nm="${esc(a.name || "")}">Liberar</button><button class="btn" type="button" data-ign="${esc(a.email)}">Ignorar</button></div>`).join("") : "";
     A("acct-list").innerHTML = (mem || []).map(m => `<div class="mrow"><div><b>${esc(m.name || "—")}</b><div class="e">${esc(m.email)} · ${m.last_seen ? "último acesso " + new Date(m.last_seen).toLocaleDateString("pt-BR") : "ainda não entrou"}</div></div>` +
       (m.role === "owner" ? `<span class="note">Dono</span><span></span>` :
         `<select data-role="${esc(m.email)}" aria-label="Acesso de ${esc(m.name || m.email)}"><option value="requester"${m.role === "requester" ? " selected" : ""}>Colaborador</option><option value="viewer"${m.role === "viewer" ? " selected" : ""}>Leitor</option></select><button class="btn danger" type="button" data-del="${esc(m.email)}" aria-label="Remover">✕</button>`) + `</div>` +
+      (m.role !== "owner" ? `<div class="mun"><span class="note">Unidades que vê:</span>${unitChips(m.units, m.email)}</div>` : "") +
       (m.role !== "owner" && !m.last_seen ? `<button class="linkbtn" type="button" data-resend="${esc(m.email)}" data-nm="${esc(m.name || "")}">Reenviar link para ${esc(m.email)}</button>` : "")).join("");
     const dot = A("acct-dot"); if (dot) { dot.hidden = !(asks || []).length; dot.textContent = (asks || []).length; }
     A("acct-asks").querySelectorAll("[data-ok]").forEach(b => b.onclick = async () => {
@@ -1130,6 +1342,10 @@ renderFilters(); renderAll();
       const { error } = await sb.from("members").update({ role: s.value }).eq("email", s.dataset.role);
       toast(error ? "Não foi possível mudar o acesso" : "Acesso atualizado");
     });
+    A("acct-list").querySelectorAll(".uchips").forEach(box => wireChips(box, async units => {
+      const { error } = await sb.from("members").update({ units }).eq("email", box.dataset.uk);
+      toast(error ? "Não foi possível salvar as unidades" : (units ? `Unidades: ${units.map(u => SIG[u]).join(", ")}` : "Todas as unidades"));
+    }));
     A("acct-list").querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
       if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Remover?"; return; }
       const { error } = await sb.from("members").delete().eq("email", b.dataset.del);
@@ -1144,12 +1360,13 @@ renderFilters(); renderAll();
     const email = A("nu-email").value.trim().toLowerCase(), name = A("nu-name").value.trim(), role = A("nu-role").value;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return A("acct-err").textContent = "Digite um e-mail válido.";
     A("nu-add").disabled = true;
-    const { error } = await sb.from("members").upsert({ email, name: name || null, role });
+    const units = readChips(A("nu-units").querySelector(".uchips"));
+    const { error } = await sb.from("members").upsert({ email, name: name || null, role, units });
     if (error) { A("nu-add").disabled = false; return A("acct-err").textContent = pt(error); }
     await sb.from("access_requests").delete().eq("email", email);
     const r = await invite(email, name);
     A("nu-add").disabled = false;
-    A("nu-email").value = A("nu-name").value = "";
+    A("nu-email").value = A("nu-name").value = ""; A("nu-units").innerHTML = unitChips(null, "novo"); wireChips(A("nu-units").querySelector(".uchips"));
     A("acct-err").textContent = r.error ? `Cadastrado, mas o e-mail não saiu agora (${pt(r.error)}). Use “Reenviar link” depois.` : "";
     toast(r.error ? "Cadastrado" : "Cadastrado e link enviado");
     loadUsers();
@@ -1172,11 +1389,14 @@ renderFilters(); renderAll();
     me = { ...role, id: session.user.id };
     const { data: meta } = await sb.from("meta").select("value").eq("key", "static").maybeSingle();
     STATIC = meta?.value || { un: {}, fer: {} };
+    ALL_UN = { ...STATIC.un };
+    if (me.role !== "owner" && Array.isArray(me.units) && me.units.length)
+      STATIC.un = Object.fromEntries(Object.entries(STATIC.un).filter(([u]) => me.units.includes(u)));
     loadPrefs(); unitColors();
     $("f-u").innerHTML = Object.entries(STATIC.un).map(([u, x]) => `<option value="${u}">${esc(x.n)}</option>`).join("");
     renderFilters();
     A("auth").hidden = true; A("app").hidden = false;
-    $("csv").hidden = false;
+    $("csv").hidden = false; ICS_OK = true; $("ics").hidden = false;
     myId = me.id; isOwner = me.role === "owner"; canRequest = me.role === "requester";
     acctButton();
     applyPerm();
