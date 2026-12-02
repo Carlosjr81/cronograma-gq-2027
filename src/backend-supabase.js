@@ -223,9 +223,7 @@
     me = { ...role, id: session.user.id };
     const { data: meta } = await sb.from("meta").select("value").eq("key", "static").maybeSingle();
     STATIC = meta?.value || { un: {}, fer: {} };
-    let saved = null; try { saved = JSON.parse(localStorage.getItem("gq27") || "null"); } catch (e) {}
-    const allU = Object.keys(STATIC.un);
-    state.units = new Set(saved?.units?.filter(u => STATIC.un[u]).length ? saved.units.filter(u => STATIC.un[u]) : allU);
+    loadPrefs(); unitColors();
     $("f-u").innerHTML = Object.entries(STATIC.un).map(([u, x]) => `<option value="${u}">${esc(x.n)}</option>`).join("");
     renderFilters();
     A("auth").hidden = true; A("app").hidden = false;
