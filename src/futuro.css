@@ -20,9 +20,9 @@ html{background:#040a17}
 body{background:
   radial-gradient(900px 520px at 10% -6%,rgba(47,123,255,.30),transparent 62%),
   radial-gradient(900px 600px at 100% 100%,rgba(54,200,255,.14),transparent 62%),
-  url("__SVG_PADRAO__") 0 0/320px 320px repeat,
+  url("__SVG_MINIMAL__") center/cover no-repeat,
   linear-gradient(160deg,#0b2557 0%,#071a40 45%,#040e26 100%);background-attachment:fixed;color:var(--fg)}
-/* fundo: azul profundo de resina PET com padrão de embalagens (pré-formas, garrafas PET, frascos e potes PEAD, grânulos) */
+/* fundo: azul profundo de resina PET com arte minimalista (garrafa, pré-forma, pote e grânulos em traço fino) */
 @media (prefers-reduced-motion:no-preference){
   .top::after{animation:flutua 7s ease-in-out infinite alternate}
   @keyframes flutua{from{transform:translateY(-50%)}to{transform:translateY(calc(-50% - 6px))}}

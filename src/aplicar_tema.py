@@ -9,7 +9,7 @@ def uri(nome):
     return "data:image/svg+xml," + urllib.parse.quote(t, safe=" =:/,;.-_()'")
 
 css = open("tema3d.css", encoding="utf-8").read() + "\n" + open("futuro.css", encoding="utf-8").read()
-css = css.replace("__SVG_PADRAO__", uri("padrao.svg")).replace("__SVG_DESTAQUE__", uri("destaque.svg"))
+css = css.replace("__SVG_PADRAO__", uri("padrao.svg")).replace("__SVG_DESTAQUE__", uri("destaque.svg")).replace("__SVG_MINIMAL__", uri("minimal.svg"))
 
 p = "app.html"
 s = open(p, encoding="utf-8").read()
