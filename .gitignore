@@ -1,0 +1,3 @@
+supabase/seed.sql
+supabase/gerar_seed.py
+*.bak*
